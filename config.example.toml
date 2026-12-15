@@ -1,0 +1,31 @@
+# 复制为 config.toml 后按需修改；config.toml 不入库（可能含账号信息）
+
+[paths]
+input_dir = "assets/inbox"     # 素材投递箱
+build_dir = "build"
+output_dir = "assets/out"      # 差异化处理后的成片
+manifest = "build/manifest.json"
+
+[collect]
+source = "local"               # local | douk
+douk_base = "http://127.0.0.1:5555"
+douk_endpoint = ""             # 填 DouK-Downloader 启动后 /docs 里的真实路径
+limit = 5
+extensions = [".mp4", ".mov", ".mkv"]
+
+[dedup]
+enabled = true
+mirror = true                  # 水平镜像
+scale = 1.02                   # 重采样系数，1.0 表示关闭
+noise = 3                      # 像素级扰动强度，0 表示关闭
+speed = 1.03                   # 轻微变速，改变时间轴指纹
+crf = 23
+preset = "medium"
+
+[publish]
+enabled = false                # 演示环境保持 false
+account = "main"
+cookie_file = "secrets/cookies.txt"
+schedule_utc = ""              # 形如 2026-12-20T13:00:00+08:00
+product_id = ""                # 带货时填小黄车商品 ID
+caption = ""                   # 文案，留空则不上传

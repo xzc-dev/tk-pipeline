@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+build/
+assets/out/
+secrets/
+config.toml
+.venv/
+venv/
+*.log
+.DS_Store
